@@ -1,19 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portfolio — projects, experience and contact." />
-    <meta name="theme-color" content="#4f46e5" />
-    <title>Portfolio</title>
+    <meta name="description" content="Piyush Singh — Lead Developer building large React and TypeScript front ends. Experience, selected work and resume." />
+    <meta name="theme-color" content="#0B0E14" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <title>Piyush Singh — Lead Developer</title>
     <script>
-      // Apply the saved/system theme before first paint to avoid a light flash.
+      // Dark is the default look; a saved choice wins. Applied before first paint to avoid a flash.
       try {
         const saved = localStorage.getItem('theme');
-        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.classList.toggle('dark', dark);
-      } catch { /* storage blocked: fall back to light */ }
+        document.documentElement.classList.toggle('dark', saved ? saved === 'dark' : true);
+      } catch { /* storage blocked: keep dark */ }
     </script>
   </head>
   <body>

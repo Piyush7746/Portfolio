@@ -8,6 +8,6 @@ export { Section } from './Section';
 export { SectionHeading } from './SectionHeading';
 export { SocialIcon } from './SocialIcon';
 export { SocialLinks } from './SocialLinks';
-export { Tag, TagList } from './Tag';
+export { Badge, Tag, TagList } from './Tag';
 export { TextField } from './TextField';
 export { ThemeToggle } from './ThemeToggle';

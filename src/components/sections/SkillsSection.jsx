@@ -1,12 +1,14 @@
 import { Section } from '@/components/ui';
 import { SkillGroupCard } from './SkillGroupCard';
+import { EducationBlock } from './EducationBlock';
 
-export function SkillsSection({ skills }) {
+export function SkillsSection({ skills, education }) {
     return (
-        <Section id="skills" eyebrow="Skills" title="What I work with" className="bg-slate-50 dark:bg-slate-900/40">
-            <div className="grid gap-4 sm:grid-cols-2">
+        <Section id="skills" number="04" title="Skills">
+            <div className="grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
                 {skills.map((s) => <SkillGroupCard key={s.group} group={s.group} items={s.items} />)}
             </div>
+            {education?.length > 0 && <EducationBlock education={education} />}
         </Section>
     );
 }

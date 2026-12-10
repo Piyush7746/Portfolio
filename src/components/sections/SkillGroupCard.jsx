@@ -1,10 +1,9 @@
-import { Card, TagList } from '@/components/ui';
-
+/** Mono group name over a comma-separated list. */
 export function SkillGroupCard({ group, items }) {
     return (
-        <Card className="flex flex-col gap-3">
-            <h3 className="font-semibold">{group}</h3>
-            <TagList tags={items} />
-        </Card>
+        <div className="flex flex-col gap-2.5">
+            <h3 className="font-mono text-[13px] font-medium uppercase tracking-[0.1em] text-accent">{group}</h3>
+            <p className="text-body">{items.join(', ')}</p>
+        </div>
     );
 }

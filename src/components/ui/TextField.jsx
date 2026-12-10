@@ -3,8 +3,8 @@ import { cx } from '@/lib/cx';
 import { Field } from './Field';
 
 const inputClass = (invalid) => cx(
-    'w-full rounded-lg border bg-white px-3 py-2.5 text-[15px] placeholder:text-slate-400 focus:outline-2 focus:outline-accent dark:bg-slate-900',
-    invalid ? 'border-red-500' : 'border-slate-300 dark:border-slate-700',
+    'w-full rounded-lg border bg-bg px-3 py-2.5 text-[15px] text-ink placeholder:text-muted focus:outline-2 focus:outline-accent',
+    invalid ? 'border-coral' : 'border-line-strong',
 );
 
 /** Field + input (or textarea with `multiline`). Spread `form.field('name')` into it. */

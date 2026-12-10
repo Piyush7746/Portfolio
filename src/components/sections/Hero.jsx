@@ -1,26 +1,25 @@
-import { Button, Container, SocialLinks } from '@/components/ui';
+import { Button, Container } from '@/components/ui';
+import { StatGrid } from './StatGrid';
 
-/** Intro: availability badge, name, role, tagline, actions, socials. */
+/** Intro: "Frontend × Leadership", name, tagline, status line, actions, stats. */
 export function Hero({ profile }) {
+    const [left, right] = profile.eyebrow;
     return (
-        <section className="py-20 sm:py-28">
-            <Container className="flex flex-col items-start gap-6">
-                {profile.availability && (
-                    <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
-                        <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />{profile.availability}
-                    </span>
-                )}
-                <h1 className="text-4xl font-extrabold tracking-tight text-balance sm:text-6xl">
-                    Hi, I&apos;m {profile.name}.<br />
-                    <span className="text-accent dark:text-indigo-400">{profile.role}.</span>
-                </h1>
-                <p className="max-w-xl text-lg text-slate-600 dark:text-slate-400">{profile.tagline}</p>
-                <div className="flex flex-wrap gap-3">
-                    <Button to="/projects" size="lg">See my work</Button>
-                    <Button to="/#contact" size="lg" variant="secondary">Get in touch</Button>
-                    {profile.resumeUrl && <Button href={profile.resumeUrl} size="lg" variant="ghost">Résumé</Button>}
+        <section className="animate-rise">
+            <Container className="flex flex-col items-start gap-8 pt-24 pb-20 sm:pt-32 sm:pb-24">
+                <p className="font-mono text-sm uppercase tracking-[0.14em] text-accent">
+                    {left} <span className="text-coral">×</span> {right}
+                </p>
+                <h1 className="font-display text-[length:clamp(56px,9vw,120px)] font-semibold leading-[0.95] tracking-[-0.03em]">{profile.name}</h1>
+                <p className="max-w-3xl text-xl leading-relaxed text-body sm:text-[21px]">{profile.tagline}</p>
+                <p className="flex items-center gap-3 font-mono text-[13px] uppercase tracking-[0.1em] text-muted">
+                    <span className="h-2 w-2 rounded-full bg-coral" aria-hidden="true" />{profile.statusLine}
+                </p>
+                <div className="flex flex-wrap gap-3 pt-2">
+                    <Button to="/#work" size="lg">View my work →</Button>
+                    <Button to="/resume" size="lg" variant="secondary">View resume →</Button>
                 </div>
-                <SocialLinks links={profile.socials} />
+                <StatGrid stats={profile.stats} />
             </Container>
         </section>
     );

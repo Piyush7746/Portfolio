@@ -13,8 +13,8 @@ export function ProjectsPage() {
     const setTag = (t) => setParams(t ? { tag: t } : {}, { replace: true });
 
     return (
-        <Container className="flex flex-col gap-8 py-16">
-            <SectionHeading eyebrow="Projects" title="Everything I've built" intro="Filter by technology to find something specific." />
+        <Container className="flex flex-col gap-10 py-20">
+            <SectionHeading as="h1" eyebrow="Work" title="Everything I've built" intro="Filter by technology to find something specific." />
             <TagFilter tags={allTags()} value={tag} onChange={setTag} />
             <ProjectGrid projects={projectsWithTag(tag)} />
         </Container>

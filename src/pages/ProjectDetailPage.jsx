@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router';
 import { ArrowLeft, Check } from 'lucide-react';
 import { Container, TagList } from '@/components/ui';
+import { ProjectImage } from '@/components/sections/ProjectImage';
 import { ProjectLinks } from '@/components/sections/ProjectLinks';
 import { projectBySlug } from '@/lib/projects';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
@@ -13,22 +14,25 @@ export function ProjectDetailPage() {
     if (!project) return <NotFoundPage />;
 
     return (
-        <Container className="flex max-w-3xl flex-col gap-6 py-16">
-            <Link to="/projects" className="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-slate-900 dark:hover:text-white">
+        <Container className="flex max-w-[880px] flex-col gap-7 py-16">
+            <Link to="/projects" className="inline-flex min-h-11 items-center gap-1 self-start font-mono text-[13px] uppercase tracking-[0.06em] text-muted hover:text-ink">
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />All projects
             </Link>
-            <div className="flex flex-col gap-2">
-                <span className="text-sm text-slate-500">{project.year}</span>
-                <h1 className="text-4xl font-extrabold tracking-tight">{project.title}</h1>
-                <p className="text-lg text-slate-600 dark:text-slate-400">{project.summary}</p>
+            <div className="flex flex-col gap-3">
+                <p className="font-mono text-xs uppercase tracking-[0.1em] text-coral">
+                    {[project.label, project.status, project.year].filter(Boolean).join(' · ')}
+                </p>
+                <h1 className="font-display text-5xl font-semibold tracking-tight">{project.title}</h1>
+                <p className="text-lg text-body">{project.summary}</p>
             </div>
+            <ProjectImage project={project} />
             <TagList tags={project.tags} />
-            <div className="flex flex-col gap-4 text-slate-700 dark:text-slate-300">
+            <div className="flex flex-col gap-4 text-body">
                 {project.description.map((p) => <p key={p}>{p}</p>)}
             </div>
             <ul className="flex flex-col gap-2">
                 {project.highlights.map((h) => (
-                    <li key={h} className="flex gap-2"><Check className="mt-0.5 h-5 w-5 flex-none text-emerald-500" aria-hidden="true" />{h}</li>
+                    <li key={h} className="flex gap-2 text-body"><Check className="mt-0.5 h-5 w-5 flex-none text-accent" aria-hidden="true" />{h}</li>
                 ))}
             </ul>
             <ProjectLinks project={project} />
