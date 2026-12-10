@@ -1,4 +1,5 @@
 // ✏️ Projects. `slug` becomes the URL: /projects/<slug>. Set `featured: true` to show it on the home page.
+// `code` lists source repositories — one or several (e.g. frontend + API).
 export const projects = [
     {
         slug: 'tidyrun',
@@ -11,7 +12,10 @@ export const projects = [
         highlights: ['5-step booking flow with server-priced quotes', 'Rebook reminders via scheduled jobs', 'Reusable component library with form validation'],
         tags: ['Next.js', 'React', 'GraphQL', 'Node.js', 'Supabase', 'TanStack Query'],
         liveUrl: 'https://tidyrun-ui.vercel.app',
-        repoUrl: '',
+        code: [
+            { label: 'Frontend code', href: 'https://github.com/Piyush7746/TidyRun-ui' },
+            { label: 'API code', href: 'https://github.com/Piyush7746/TidyRun-API' },
+        ],
         year: 2026,
         featured: true,
     },
@@ -25,7 +29,10 @@ export const projects = [
         highlights: ['Stripe subscriptions and payments', 'Lease documents and e-signatures', 'Email and SMS reminders'],
         tags: ['React', 'Vite', 'Express', 'Supabase', 'Stripe'],
         liveUrl: 'https://rentpulse-ui.vercel.app',
-        repoUrl: '',
+        code: [
+            { label: 'Frontend code', href: 'https://github.com/Piyush7746/rentpulse-ui' },
+            { label: 'API code', href: 'https://github.com/Piyush7746/rentpulse-api' },
+        ],
         year: 2026,
         featured: true,
     },
@@ -37,7 +44,7 @@ export const projects = [
         highlights: ['A key feature', 'A technical challenge you solved', 'An outcome or metric'],
         tags: ['React'],
         liveUrl: '',
-        repoUrl: '',
+        code: [],
         year: 2025,
         featured: false,
     },

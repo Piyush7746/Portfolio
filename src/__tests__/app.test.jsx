@@ -57,3 +57,13 @@ describe('icons', () => {
         expect(container.querySelector('.lucide-globe')).toBeNull();
     });
 });
+
+describe('project links', () => {
+    it('shows the live site and both code repositories', async () => {
+        renderRoute('/projects/tidyrun');
+        await screen.findByRole('heading', { level: 1, name: 'TidyRun' });
+        expect(screen.getByRole('link', { name: 'Live site' })).toHaveAttribute('href', 'https://tidyrun-ui.vercel.app');
+        expect(screen.getByRole('link', { name: 'Frontend code' })).toHaveAttribute('href', 'https://github.com/Piyush7746/TidyRun-ui');
+        expect(screen.getByRole('link', { name: 'API code' })).toHaveAttribute('href', 'https://github.com/Piyush7746/TidyRun-API');
+    });
+});

@@ -1,12 +1,13 @@
 import { ExternalLink } from '@/components/ui';
 
-/** "Live site ↗" / "Code ↗" links for a project (only the ones that exist). */
+/** "Live site ↗" plus one link per code repository (only the ones that exist). */
 export function ProjectLinks({ project }) {
-    if (!project.liveUrl && !project.repoUrl) return null;
+    const code = project.code || [];
+    if (!project.liveUrl && !code.length) return null;
     return (
-        <div className="flex flex-wrap gap-4 text-sm">
+        <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
             {project.liveUrl && <ExternalLink href={project.liveUrl}>Live site</ExternalLink>}
-            {project.repoUrl && <ExternalLink href={project.repoUrl}>Code</ExternalLink>}
+            {code.map((c) => <ExternalLink key={c.href} href={c.href}>{c.label}</ExternalLink>)}
         </div>
     );
 }
