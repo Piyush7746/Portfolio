@@ -55,3 +55,9 @@ src/
 - Light/dark theme follows the system until the visitor chooses; the choice is remembered.
 - Project filter state lives in the URL (`/projects?tag=React`), so filtered views are shareable.
 - `vercel.json` sends every path to `index.html`, so deep links work when deployed to Vercel.
+
+## Deployment
+
+Live at **https://piyush7746.vercel.app** (Vercel project `piyush-singh-portfolio`).
+Deploy changes with `npx vercel deploy --prod`. `vercel.json` sends every path to `index.html`
+so direct links like `/projects/tidyrun` work.
