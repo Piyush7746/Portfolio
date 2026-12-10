@@ -63,6 +63,7 @@ src/
 
 ## Deployment
 
-Live at **https://piyush7746.vercel.app** (Vercel project `piyush-singh-portfolio`).
-Deploy changes with `npx vercel deploy --prod`. `vercel.json` sends every path to `index.html`
+Live at **https://piyushsingh-me.vercel.app** (Vercel project `piyushsingh`).
+The Vercel project is connected to this GitHub repo: every push to `main` deploys automatically
+(or run `npx vercel deploy --prod` by hand). `vercel.json` sends every path to `index.html`
 so direct links like `/projects/tidyrun` work.
